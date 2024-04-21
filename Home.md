@@ -3,7 +3,7 @@
 Cross Language Soccer Framework is a new approach to enhance the flexibility and interoperability of RoboCup Soccer Simulation 2D (SS2D). The Soccer Simulation Proxy is an extended version of the Helios base that can send decision-making information to the PlayMaker Server. It can receive high-level actions from the PlayMaker Server and send them to RoboCup Soccer Simulation Server and/or SoccerWindow2.
 On the other hand, the PlayMaker Server receives information from the client and selects the appropriate actions to be sent back to the client. We have implemented some sample servers in C\#, Python, and JavaScript, but it can also be implemented in other languages to make use of their features.
 
-![mainflow](https://github.com/Cyrus2D/CrossLanguageSoccerFramework/assets/25696836/3ad98656-61a2-4830-8c65-71494b1dee0e)
+![image](https://github.com/Cross-Language-Soccer-Framework/cross-language-soccer-framework/assets/25696836/d152797b-53f0-490f-a8dd-b8c0ef667317)
 
 ## Definitions
 
@@ -15,7 +15,7 @@ RoboCup is an international robotics competition that focuses on promoting resea
 
 RoboCup Soccer Simulation 2D is a league in the RoboCup competition that focuses on developing autonomous soccer-playing agents. The goal of the league is to develop intelligent agents that can play soccer in a simulated environment. The agents must be able to perceive the game state, make decisions based on that information, and execute actions to play the game effectively.
 
-![Screenshot 2024-01-06 135930](https://github.com/Cyrus2D/CrossLanguageSoccerFramework/assets/25696836/0202c371-57ee-42e3-89d9-69d7e429f220)
+![image](https://github.com/Cross-Language-Soccer-Framework/cross-language-soccer-framework/assets/25696836/7b0b1d49-7001-479c-889f-46a96a8802c4)
 
 ### [RoboCup Soccer Simulation Server](https://github.com/rcsoccersim/rcssserver)
 
@@ -33,7 +33,7 @@ The Helios Base Code is a framework for the RoboCup Soccer Simulation 2D. It is 
 
 gRPC is a high performance, open source, general-purpose RPC framework that puts mobile and HTTP/2 first. gRPC is based on the HTTP/2 standard, which is the next generation of HTTP. HTTP/2 is a binary protocol that is more efficient than HTTP/1.1, which is the current version of HTTP. HTTP/2 is also more secure than HTTP/1.1, because it uses TLS encryption by default.
 
-### [Soccer Simulation Proxy](https://github.com/Cyrus2D/SoccerSimulationProxy)
+### [Soccer Simulation Proxy](https://github.com/Cross-Language-Soccer-Framework/soccer-simulation-proxy)
 
 We have modified the Helios base code to enhance its interaction capabilities with the gRPC server. Specifically, the base code now transmits detailed information about each game cycle to the server, which in response, sends back a series of potential actions. This bidirectional communication enables the PlayMaker Server to effectively process and make strategic decisions based on the incoming data.
 
@@ -47,14 +47,13 @@ The Playmaker Server acts as the decision-making hub within our framework, recei
 
 To demonstrate the versatility and language-agnostic design of our framework, we have developed initial implementations of the Playmaker Server in three different programming languages: C#, Python, and JavaScript. These examples serve to showcase the server’s capability to operate effectively across diverse programming environments. Looking ahead, we aim to extend this functionality by developing additional server implementations in other languages, further broadening the framework's accessibility and appeal to a global research community.
 
-- [PlaymakerServer-CSharp](https://github.com/Cyrus2D/PlaymakerServer-CSharp)
-- [PlaymakerServer-Python](https://github.com/Cyrus2D/PlaymakerServer-Python)
-- [PlaymakerServer-NodeJs](https://github.com/Cyrus2D/PlaymakerServer-NodeJs)
+- [PlaymakerServer-CSharp](https://github.com/Cross-Language-Soccer-Framework/playmaker-server-csharp)
+- [PlaymakerServer-Python](https://github.com/Cross-Language-Soccer-Framework/playmaker-server-python)
+- [PlaymakerServer-NodeJs](https://github.com/Cross-Language-Soccer-Framework/playmaker-server-nodejs)
 
-![Screenshot 2024-04-07 012206](https://github.com/Cyrus2D/CrossLanguageSoccerFramework/assets/25696836/3f67fcfe-0fe6-4957-8df5-d728886f6f01)
+![image](https://github.com/Cross-Language-Soccer-Framework/cross-language-soccer-framework/assets/25696836/8ae17787-8bf8-4796-92f2-e20066e3175f)
 
-![detailflow](https://github.com/Cyrus2D/CrossLanguageSoccerFramework/assets/25696836/745f3760-96f2-434f-a54b-20eca2dd7433)
-
+![image](https://github.com/Cross-Language-Soccer-Framework/cross-language-soccer-framework/assets/25696836/a0bcb859-07d7-4555-93da-86410d53e6a9)
 
 ### Why not develop a base code for each language?
 
@@ -298,7 +297,7 @@ You can download the AppImage of the Soccer Simulation Proxy from the #### and r
 
 ## Playmaker Server (PYTHON)
 
-You can run the Python Playmaker Server in many different ways. In this page we will show you how to run the Playmaker Server by using Python. You can find more ways to run the Playmaker Server in the [repository](https://github.com/Cyrus2D/PlaymakerServer-Python).
+You can run the Python Playmaker Server in many different ways. In this page we will show you how to run the Playmaker Server by using Python. You can find more ways to run the Playmaker Server in the [repository](https://github.com/Cross-Language-Soccer-Framework/playmaker-server-python).
 
 ### Run the Playmaker Server by using Python
 
@@ -326,7 +325,7 @@ This bash file will run the Soccer Simulation Proxy (AppImage file in SoccerSimu
 ## Related Repositories
 
 - [Soccer Simulation Server](https://github.com/rcsoccersim/rcssserver)
-- [SoccerSimulationProxy](https://github.com/Cyrus2D/SoccerSimulationProxy)
-- [PlaymakerServer-CSharp](https://github.com/Cyrus2D/PlaymakerServer-CSharp)
-- [PlaymakerServer-Python](https://github.com/Cyrus2D/PlaymakerServer-Python)
-- [PlaymakerServer-NodeJs](https://github.com/Cyrus2D/PlaymakerServer-NodeJs)
+- [SoccerSimulationProxy](https://github.com/Cross-Language-Soccer-Framework/soccer-simulation-proxy)
+- [PlaymakerServer-CSharp](https://github.com/Cross-Language-Soccer-Framework/playmaker-server-csharp)
+- [PlaymakerServer-Python](https://github.com/Cross-Language-Soccer-Framework/playmaker-server-python)
+- [PlaymakerServer-NodeJs](https://github.com/Cross-Language-Soccer-Framework/playmaker-server-nodejs)
