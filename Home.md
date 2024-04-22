@@ -1,6 +1,7 @@
 ## Contents
 - [Definitions](https://github.com/CLSFramework/cross-language-soccer-framework/wiki/Definitions)
 - [Soccer Simulation Server](https://github.com/CLSFramework/cross-language-soccer-framework/wiki/Soccer-Simulation-Server)
+- [Soccer Simulation Monitor](https://github.com/CLSFramework/cross-language-soccer-framework/wiki/Soccer-Simulation-Monitor)
 - [Soccer Window 2](https://github.com/CLSFramework/cross-language-soccer-framework/wiki/SoccerWindow2)
 - [Soccer Simulation Proxy](https://github.com/CLSFramework/cross-language-soccer-framework/wiki/Soccer-Simulation-Proxy)
 - [PlayMaker Server (Python)](https://github.com/CLSFramework/cross-language-soccer-framework/wiki/PlayMaker-Server-Python)
