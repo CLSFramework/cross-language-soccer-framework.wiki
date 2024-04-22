@@ -14,14 +14,14 @@ To run a normal soccer simulation 2D game without using the proxy, you need to r
 To run a game by using the framework, you need to run the Soccer Simulation Server to host a game, the Soccer Simulator Monitor, Soccer Simulation Proxy, and a Playmaker Server. We provide some different solution to build, install, and run these components on Linux(Ubuntu) [Build From Source, AppImage, Docker] and Windows[WSL, Docker]. Also, there are some solutions that you can run some of the components together.
 
 ## Contents
-- [Definitions](Definitions.md)
-- [Soccer Simulation Server](Soccer-Simulation-Server.md)
-- [Soccer Window 2](Soccer-Window-2.md)
-- [Soccer Simulation Proxy](Soccer-Simulation-Proxy.md)
-- [PlayMaker Server (Python)](PlayMaker-Server-Python.md)
-- [PlayMaker Server (C#)](PlayMaker-Server-CSharp.md)
-- [PlayMaker Server (NodeJs)](PlayMaker-Server-NodeJs.md)
-- [Environment Messages](Environment-Messages.md)
+- [Definitions](https://github.com/CLSFramework/cross-language-soccer-framework/wiki/Definitions)
+- [Soccer Simulation Server](https://github.com/CLSFramework/cross-language-soccer-framework/wiki/Soccer-Simulation-Server)
+- [Soccer Window 2](https://github.com/CLSFramework/cross-language-soccer-framework/wiki/Soccer-Window-2)
+- [Soccer Simulation Proxy](https://github.com/CLSFramework/cross-language-soccer-framework/wiki/Soccer-Simulation-Proxy)
+- [PlayMaker Server (Python)](https://github.com/CLSFramework/cross-language-soccer-framework/wiki/PlayMaker-Server-Python)
+- [PlayMaker Server (C#)](https://github.com/CLSFramework/cross-language-soccer-framework/wiki/PlayMaker-Server-CSharp)
+- [PlayMaker Server (NodeJs)](https://github.com/CLSFramework/cross-language-soccer-framework/wiki/PlayMaker-Server-NodeJs)
+- [Environment Messages](https://github.com/CLSFramework/cross-language-soccer-framework/wiki/Environment-Messages)
 
 ## Related Repositories
 
