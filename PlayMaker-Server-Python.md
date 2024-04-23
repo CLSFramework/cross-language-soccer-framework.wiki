@@ -1,3 +1,20 @@
+tozih kholase
+>definition
+run = server , monitor, proxy, python
+
+simple way to run
+if you want to participate in a competition ./start-team.sh
+(in competition each player should connect to one server)
+
+run server > server wiki
+run proxy > proxy wiki
+
+algorithm sample team
+
+other sample project:
+link to gym
+high level
+
 ## Playmaker Server (PYTHON)
 
 You can run the Python Playmaker Server in many different ways. In this page we will show you how to run the Playmaker Server by using Python. You can find more ways to run the Playmaker Server in the [repository](https://github.com/CLSFramework/playmaker-server-python).
