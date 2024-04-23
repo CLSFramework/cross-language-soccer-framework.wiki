@@ -13,7 +13,7 @@ There are three different solutions to run the RoboCup Soccer Simulator Server.
 
 #### Download AppImage
 
-Download "rcssserver-x86_64-?.?.?.AppImage" from the [release page](https://github.com/CLSFramework/rcssserver/releases) / latest version
+Download "rcssserver-x86_64-?.?.?.AppImage" from the [release page](https://github.com/CLSFramework/rcssserver/releases) (latest version)
 or use the below command to download the latest version of AppImage:
 ```bash
 wget $(curl -s https://api.github.com/repos/clsframework/rcssserver/releases/latest | grep -oP '"browser_download_url": "\K(.*rcssserver-x86_64-.*\.AppImage)' | head -n 1)
@@ -23,8 +23,9 @@ wget $(curl -s https://api.github.com/repos/clsframework/rcssserver/releases/lat
 
 then you need to update the permission of the AppImage and install fuse:
 ```bash
-chmod +x rcssserver-x86_64-*.AppImage
+sudo apt update
 sudo apt-get install fuse
+chmod +x rcssserver-x86_64-*.AppImage
 ```
 
 #### Run
