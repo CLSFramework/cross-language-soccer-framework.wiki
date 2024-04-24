@@ -513,8 +513,194 @@ This action gets no parameter. This action is used to let the agent to act in th
 This action gets no parameter. This action is used to let the agent to communicate with the other players as a player in the helios-base. By communication it means that the agent [says](#Say) messages to the other players and [attention to](#attentionTo) the other players.
 
 ### Say
-(TODO COMPELETE)
+The agents can say ```10``` charechters in each cycle, and any other agent that attention to the agent can hear the message in the next cycle. Helios-base use an encoding system that can encode encode different valuable information in this limited space, such as saying the position of ```3``` players in only one cycle. The proxy base also support this feature.
 
+In this system, each say message class two properties:
+- ```header```: each message starts with a charecter which receiver can understand the message type.
+- ```length```: the length of the message.
+
+Encoded messages' length are usually less than ```10``` charechters which enables the agent to say more than one message in a cycle. 
+
+In the following secions, we will explain the encoding system of the helios-base.
+
+
+#### BallMessage
+This message receives 2 arguments:
+- ```ball_position``` (```Vector2D```): The position of the ball.
+- ```ball_velocity``` (```Vector2D```): The velocity of the ball.
+
+The header of this message is ```b```, and the lenth of the message is ```6```.
+
+Note that this message will be parsed by other at next cycle, so the agent should say this message in the cycle that the ball position and velocity is updated.
+
+#### PassMessage
+This message receives 4 arguments:
+- ```receiver_uniform_number``` (int): The uniform number of the receiver.
+- ```receiver_point``` (```Vector2D```): The point that the ball is passed to.
+- ```ball_position``` (```Vector2D```): The position of the ball.
+- ```ball_velocity``` (```Vector2D```): The velocity of the ball.
+
+The header of this message is ```p```, and the lenth of the message is ```10```.
+
+Note that this message will be parsed by other at next cycle, so the agent should say this message in the cycle that the ball position and velocity is updated.
+
+#### InterceptMessage
+This message receives 3 arguments:
+- ```our``` (bool): Indicates the side of the player.
+- ```uniform_number``` (int): The uniform number of the player.
+- ```cycle``` (int): The number of cycles that is required for the player to intercept the ball.
+
+The header of this message is ```i```, and the lenth of the message is ```3```.
+
+This message is used to say [intercept](#intercepttable) information to other teammates.
+
+#### GoalieMessage
+This message receives 3 arguments:
+- ```goalie_uniform_number``` (int): The uniform number of the goalie.
+- ```goalie_position``` (```Vector2D```): The position of the goalie.
+- ```goalie_body_direction``` (float): The direction of the goalie's body.
+
+The header of this message is ```g```, and the lenth of the message is ```5```.
+
+Note that ```uniform_number``` is in range ```[1-22]```, the numbers less than or equal to ```11``` are our teammates and others are for the opponents.
+
+#### GoalieAndPlayerMessage
+This message receives 5 arguments:
+- ```goalie_uniform_number``` (int): The uniform number of the goalie.
+- ```goalie_position``` (```Vector2D```): The position of the goalie.
+- ```goalie_body_direction``` (float): The direction of the goalie's body.
+- ```player_uniform_number``` (int): The uniform number of the player.
+- ```player_position``` (```Vector2D```): The position of the player.
+
+The header of this message is ```e```, and the lenth of the message is ```8```.
+
+Note that ```uniform_number``` is in range ```[1-22]```, the numbers less than or equal to ```11``` are our teammates and others are for the opponents.
+
+#### OffsideLineMessage
+This message receives 1 arguments:
+- ```offside_line_x``` (float): The x position of the offside line.
+
+The header of this message is ```o```, and the lenth of the message is ```2```.
+
+#### DefenseLineMessage
+This message receives 1 arguments:
+- ```defense_line_x``` (float): The x position of the defense line.
+
+The header of this message is ```d```, and the lenth of the message is ```2```.
+
+#### WaitRequestMessage
+This message receives no arguments. The header of this message is ```w```, and the lenth of the message is ```1```.
+
+This message is used for the set-play mode when the agent's stamina is low. It will request wait so they can recover their stamina.
+
+#### SetPlayMessage
+This message receives 1 arguments:
+- ```wait_steps``` (int): The number of steps that the agent should wait.
+
+The header of this message is ```F```, and the lenth of the message is ```2```.
+
+#### PassRequestMessage
+This message receives 1 arguments:
+- ```target_point``` (```Vector2D```): The point that the agent wants to receive the ball.
+
+The header of this message is ```h```, and the lenth of the message is ```4```.
+
+#### StaminaMessage
+This message receives 1 arguments:
+- ```stamina``` (float): The stamina of the agent.
+
+The header of this message is ```s```, and the lenth of the message is ```2```.
+
+#### RecoveryMessage
+This message receives 1 arguments:
+- ```recovery``` (float): the recovery of the agent.
+
+The header of this message is ```r```, and the lenth of the message is ```2```.
+
+#### StaminaCapacityMessage
+This message receives 1 arguments:
+- ```stamina_capacity``` (float): The stamina capacity of the agent.
+
+The header of this message is ```c```, and the lenth of the message is ```2```.
+
+#### DribbleMessage
+This message receives 2 arguments:
+- ```target_point``` (```Vector2D```): The point that the agent wants to dribble to.
+- ```queue_count``` (int): The number of cycles that the dribble action takes.
+
+The header of this message is ```D```, and the lenth of the message is ```4```.
+
+#### BallGoalieMessage
+This message receives 4 arguments:
+- ```ball_position``` (```Vector2D```): The position of the ball.
+- ```ball_velocity``` (```Vector2D```): The velocity of the ball.
+- ```goalie_position``` (```Vector2D```): The position of the goalie.
+- ```goalie_body_direction``` (float): The direction of the goalie's body.
+
+The header of this message is ```G```, and the lenth of the message is ```10```.
+
+#### OnePlayerMessage
+This message receives 2 arguments:
+- ```uniform_number``` (int): The uniform number of the player.
+- ```player_position``` (```Vector2D```): The position of the player.
+
+The header of this message is ```P```, and the lenth of the message is ```4```.
+
+#### TwoPlayerMessage
+This message receives 4 arguments:
+- ```first_uniform_number``` (int): The uniform number of the first player.
+- ```first_player_position``` (```Vector2D```): The position of the first player.
+- ```second_uniform_number``` (int): The uniform number of the second player.
+- ```second_player_position``` (```Vector2D```): The position of the second player.
+
+The header of this message is ```Q```, and the lenth of the message is ```7```.
+
+#### ThreePlayerMessage
+This message receives 6 arguments:
+- ```first_uniform_number``` (int): The uniform number of the first player.
+- ```first_player_position``` (```Vector2D```): The position of the first player.
+- ```second_uniform_number``` (int): The uniform number of the second player.
+- ```second_player_position``` (```Vector2D```): The position of the second player.
+- ```third_uniform_number``` (int): The uniform number of the third player.
+- ```third_player_position``` (```Vector2D```): The position of the third player.
+
+The header of this message is ```R```, and the lenth of the message is ```10```.
+
+#### SelfMessage
+This message receives 3 arguments:
+- ```self_position``` (```Vector2D```): The position of the agent.
+- ```self_body_direction``` (float): The direction of the agent's body.
+- ```self_stamina``` (float): The stamina of the agent.
+
+The header of this message is ```S```, and the lenth of the message is ```5```.
+
+#### TeammateMessage
+This message receives 3 arguments:
+- ```uniform_number``` (int): The uniform number of the player.
+- ```player_position``` (```Vector2D```): The position of the player.
+- ```player_body_direction``` (float): The direction of the player's body.
+
+The header of this message is ```T```, and the lenth of the message is ```5```.
+
+#### OpponentMessage
+This message receives 3 arguments:
+- ```uniform_number``` (int): The uniform number of the player.
+- ```player_position``` (```Vector2D```): The position of the player.
+- ```player_body_direction``` (float): The direction of the player's body.
+
+The header of this message is ```O```, and the lenth of the message is ```5```.
+
+#### BallPlayerMessage
+This message receives 5 arguments:
+- ```ball_position``` (```Vector2D```): The position of the ball.
+- ```ball_velocity``` (```Vector2D```): The velocity of the ball.
+- ```player_uniform_number``` (int): The uniform number of the player.
+- ```player_position``` (```Vector2D```): The position of the player.
+- ```player_body_direction``` (float): The direction of the player's body.
+
+The header of this message is ```B```, and the lenth of the message is ```10```.
+
+Note that ```uniform_number``` is in range ```[1-22]```, the numbers less than or equal to ```11``` are our teammates and others are for the opponents.
 
 ## Debug Actions
 
