@@ -703,10 +703,117 @@ The header of this message is ```B```, and the lenth of the message is ```10```.
 Note that ```uniform_number``` is in range ```[1-22]```, the numbers less than or equal to ```11``` are our teammates and others are for the opponents.
 
 ## Debug Actions
+These actions are only used for debugging the agent's behavior and does not have any effect on the agent's actions and environment state. The [```Log```](#Log) message has text(```AddText```) and shape types(```AtddPoint, AddLine, etc.```). The texts are shown in the soccerwindow2 Debug Message window (or by pressing ```CTRL + D```) and the shapes are shown on the soccerwindow2 field.
+
+The [```DebugClient```](#DebugClient) message is used to send the debug messages to the soccerwindow2. They appear on the main window of the soccerwindow2 at the top of the field.
 
 ### Log
+The ```Log``` message should only contain one of the ```Log``` message types. All of the ```Log``` messages get a [```level```](#LoggerLevel) as an input which indicate the debug level. In the soccerwindow2, you can switch on/off each desired level for better debugging.
+
+#### AddText
+This message receives 2 arguments:
+- ```level``` (```LoggerLevel```): The debug level of the message.
+- ```message``` (string): The text that the agent wants to log.
+
+#### AddPoint
+This message receives 3 arguments:
+- ```level``` (```LoggerLevel```): The debug level of the message.
+- ```point``` (```Vector2D```): The point that the agent wants to log.
+- ```color``` (string): The color of the point.
+
+#### AddLine
+This message receives 4 arguments:
+- ```level``` (```LoggerLevel```): The debug level of the message.
+- ```start``` (```Vector2D```): The start point of the line.
+- ```end``` (```Vector2D```): The end point of the line.
+- ```color``` (string): The color of the line.
+
+#### AddArc
+This message receives 6 arguments:
+- ```level``` (```LoggerLevel```): The debug level of the message.
+- ```center``` (```Vector2D```): The center of the arc.
+- ```radius``` (float): The radius of the arc.
+- ```start_angle``` (float): The start angle of the arc.
+- ```span_angle``` (float): The span angle of the arc.
+- ```color``` (string): The color of the arc.
+
+#### AddCircle
+This message receives 5 arguments:
+- ```level``` (```LoggerLevel```): The debug level of the message.
+- ```center``` (```Vector2D```): The center of the circle.
+- ```radius``` (float): The radius of the circle.
+- ```color``` (string): The color of the circle.
+- ```fill``` (bool): Indicates whether the circle should be filled.
+
+#### AddTriangle
+This message receives 6 arguments:
+- ```level``` (```LoggerLevel```): The debug level of the message.
+- ```point1``` (```Vector2D```): The first point of the triangle.
+- ```point2``` (```Vector2D```): The second point of the triangle.
+- ```point3``` (```Vector2D```): The third point of the triangle.
+- ```color``` (string): The color of the triangle.
+- ```fill``` (bool): Indicates whether the triangle should be filled.
+
+#### AddRectangle
+This message receives 7 arguments:
+- ```level``` (```LoggerLevel```): The debug level of the message.
+- ```left``` (float): The position x of left side of the rectangle.
+- ```top``` (float): The position y of top side of the rectangle.
+- ```length``` (float): The length of the rectangle.
+- ```width``` (float): The width of the rectangle.
+- ```color``` (string): The color of the rectangle.
+- ```fill``` (bool): Indicates whether the rectangle should be filled.
+
+#### AddSector
+This message receives 8 arguments:
+- ```level``` (```LoggerLevel```): The debug level of the message.
+- ```center``` (```Vector2D```): The center of the sector.
+- ```min_radius``` (float): The min radius of the sector.
+- ```max_radius``` (float): The max radius of the sector.
+- ```start_angle``` (float): The start angle of the sector.
+- ```span_angle``` (float): The span angle of the sector.
+- ```color``` (string): The color of the sector.
+- ```fill``` (bool): Indicates whether the sector should be filled.
+
+#### AddMessage
+This message receives 4 arguments:
+- ```level``` (```LoggerLevel```): The debug level of the message.
+- ```position``` (```Vector2D```): The position of the message.
+- ```message``` (string): The text of the message.
+- ```color``` (string): The color of the message.
+
+This message is used to add a text to the field.
+
+
+### LoggerLevel
+This enum contains the debug levels that the agent can use to log the debug messages.
+
+- ```None```
+- ```SYSTEM```
+- ```SENSOR```
+- ```WORLD```
+- ```ACTION```
+- ```INTERCEPT```
+- ```KICK```
+- ```HOLD```
+- ```DRIBBLE```
+- ```PASS```
+- ```CROSS```
+- ```SHOOT```
+- ```CLEAR```
+- ```BLOCK```
+- ```MARK```
+- ```POSITIONING```
+- ```ROLE```
+- ```TEAM```
+- ```COMMUNICATION```
+- ```ANALYZER```
+- ```ACTION_CHAIN```
+- ```PLAN```
 
 ### DebugClient
+This message receives 1 arguments:
+- ```message``` (string): The text that the agent wants to log.
 
 # Parameters
 ## ServerParam
