@@ -8,7 +8,11 @@ Follow the instructions provided in the [repository](https://github.com/helios-b
 
 ### Use AppImage (Linux, WSL)
 
-You can download the AppImage of the Soccer Window 2 from the #### and run it.
+You can download the AppImage of the Soccer Window 2 from [here](https://github.com/sadraiiali/soccerwindow2-appimage/releases) and run it.
 
 ```bash
+# Please keep in mind to download the most updated version 
+wget https://github.com/sadraiiali/soccerwindow2-appimage/releases/download/2.0.0/soccerwindow2-2.0.0-x86_64.AppImage
+chmod +x soccerwindow2-2.0.0-x86_64.AppImage
+./soccerwindow2-2.0.0-x86_64.AppImage
 ```
