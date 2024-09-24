@@ -158,32 +158,33 @@ cd build/bin
 
 To run the Soccer Simulation Proxy with different configuration, you can pass the following parameters to start.sh or start-debug.sh:
 
-- -h, --host HOST              >>> specifies server host (default: localhost)"
-- -p, --port PORT              >>> specifies server port (default: 6000)"
-- -P  --coach-port PORT        >>> specifies server port for online coach (default: 6002)"
-- -t, --teamname TEAMNAME      >>> specifies team name"
-- -n, --number NUMBER          >>> specifies the number of players"
-- -u, --unum UNUM              >>> specifies the uniform number of players"
-- -C, --without-coach          >>> specifies not to run the coach"
-- -f, --formation DIR          >>> specifies the formation directory"
-- --team-graphic FILE          >>> specifies the team graphic xpm file"
-- --offline-logging            >>> writes offline client log (default: off)"
-- --offline-client-mode        >>> starts as an offline client (default: off)"
-- --debug                      >>> writes debug log (default: off)"
-- --debug_DEBUG_CATEGORY       >>> writes DEBUG_CATEGORY to debug log"
-- --debug-start-time TIME      >>> the start time for recording debug log (default: -1)"
-- --debug-end-time TIME        >>> the end time for recording debug log (default: 99999999)"
-- --debug-server-connect       >>> connects to the debug server (default: off)"
-- --debug-server-host HOST     >>> specifies debug server host (default: localhost)"
-- --debug-server-port PORT     >>> specifies debug server port (default: 6032)"
-- --debug-server-logging       >>> writes debug server log (default: off)"
-- --log-dir DIRECTORY          >>> specifies debug log directory (default: /tmp)"
-- --debug-log-ext EXTENSION    >>> specifies debug log file extension (default: .log)"
-- --fullstate FULLSTATE_TYPE   >>> specifies fullstate model handling"
-- --g-ip GRPC IP               >>> specifies grpc IP (default: localhost)"
-- --g-port GRPC PORT           >>> specifies grpc port (default: 50051)"
-- --diff-g-port                >>> specifies different grpc port for each player (default: false)"
-- --gp20                       >>> add 20 to GRPC Port if team run on right side (default: false)"
-
+| Option                      | Description                                                                                       | Default Value        |
+|-----------------------------|---------------------------------------------------------------------------------------------------|----------------------|
+| `-h, --host HOST`           | Specifies server host                                                                             | `localhost`          |
+| `-p, --port PORT`           | Specifies server port                                                                             | `6000`               |
+| `-P, --coach-port PORT`     | Specifies server port for online coach                                                            | `6002`               |
+| `-t, --teamname TEAMNAME`   | Specifies team name                                                                               | -                    |
+| `-n, --number NUMBER`       | Specifies the number of players                                                                   | -                    |
+| `-u, --unum UNUM`           | Specifies the uniform number of players                                                           | -                    |
+| `-C, --without-coach`       | Specifies not to run the coach                                                                    | -                    |
+| `-f, --formation DIR`       | Specifies the formation directory                                                                 | -                    |
+| `--team-graphic FILE`       | Specifies the team graphic xpm file                                                               | -                    |
+| `--offline-logging`         | Writes offline client log                                                                         | `off`                |
+| `--offline-client-mode`     | Starts as an offline client                                                                       | `off`                |
+| `--debug`                   | Writes debug log                                                                                  | `off`                |
+| `--debug_DEBUG_CATEGORY`    | Writes `DEBUG_CATEGORY` to debug log                                                              | -                    |
+| `--debug-start-time TIME`   | The start time for recording debug log                                                            | `-1`                 |
+| `--debug-end-time TIME`     | The end time for recording debug log                                                              | `99999999`           |
+| `--debug-server-connect`    | Connects to the debug server                                                                      | `off`                |
+| `--debug-server-host HOST`  | Specifies debug server host                                                                       | `localhost`          |
+| `--debug-server-port PORT`  | Specifies debug server port                                                                       | `6032`               |
+| `--debug-server-logging`    | Writes debug server log                                                                           | `off`                |
+| `--log-dir DIRECTORY`       | Specifies debug log directory                                                                     | `/tmp`               |
+| `--debug-log-ext EXTENSION` | Specifies debug log file extension                                                                | `.log`               |
+| `--fullstate FULLSTATE_TYPE`| Specifies fullstate model handling                                                                | -                    |
+| `--g-ip GRPC IP`            | Specifies grpc IP                                                                                 | `localhost`          |
+| `--g-port GRPC PORT`        | Specifies grpc port                                                                               | `50051`              |
+| `--diff-g-port`             | Specifies different grpc port for each player                                                     | `false`              |
+| `--gp20`                    | Add 20 to GRPC Port if team run on right side                                                     | `false`              |
 
 ## Use Docker (Linux, WSL, Windows)
